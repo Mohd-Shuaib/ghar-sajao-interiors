@@ -93,3 +93,62 @@ form label.check input{width:auto;margin:0;accent-color:#25d366}
 .form-note.error{background:#fdecec;border-color:#f2b4b4;color:#a12b2b}
 .form-note a{color:inherit;font-weight:700;text-decoration:underline}
 @keyframes notein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ===== PVC panels & UV sheets ===== */
+.pvc-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5rem;align-items:center}
+.pvc-text>p:not(.eyebrow){color:var(--muted);margin-bottom:1.4rem}
+.pvc-points{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem;margin-bottom:1.5rem}
+.pvc-points li{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;display:flex;flex-direction:column}
+.pvc-points b{font-family:var(--serif);font-size:1.05rem}
+.pvc-points b::before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:.5rem;border-radius:50%;background:var(--gold);color:#fff;font:600 .75rem var(--sans);vertical-align:2px}
+.pvc-points span{color:var(--muted);font-size:.88rem}
+.pvc-types{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.pvc-types span{border:1px solid var(--line);background:var(--cream);padding:.35rem .9rem;border-radius:999px;font-size:.82rem;font-weight:500}
+.pvc-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.pvc-collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:1rem}
+.pvc-collage img{width:100%;height:100%;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.pvc-collage img:nth-child(2){grid-row:span 2}
+.pvc-block{margin-top:4rem}
+.pvc-block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.pvc-block-head h3{font-size:1.6rem;margin:0}
+.pvc-block-head p{color:var(--muted);max-width:520px;font-size:.95rem}
+.sheet-row{display:grid;grid-auto-flow:column;grid-auto-columns:180px;gap:1rem;overflow-x:auto;padding-bottom:.8rem;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.sheet-row figure{scroll-snap-align:start;background:var(--white);border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
+.sheet-row figure:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.sheet-row img{width:100%;aspect-ratio:6/5;object-fit:cover}
+.sheet-row figcaption{padding:.6rem .8rem;display:flex;flex-direction:column;line-height:1.3}
+.sheet-row figcaption b{font-size:.95rem}
+.sheet-row figcaption span{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* ===== Video reels (PVC section + project videos) ===== */
+.reels{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:1rem;overflow-x:auto;padding-bottom:.8rem;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.reels-lg{grid-auto-columns:230px}
+.reel{position:relative;aspect-ratio:9/16;border-radius:var(--radius);overflow:hidden;background:var(--ink);scroll-snap-align:start;text-align:left;box-shadow:var(--shadow)}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(4,32,26,.85))}
+.reel:hover img{transform:scale(1.06)}
+.reel-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--gold);display:grid;place-items:center;font-size:1.1rem;padding-left:3px;box-shadow:0 0 0 8px rgba(255,255,255,.25);transition:transform .3s}
+.reel:hover .reel-play{transform:translate(-50%,-50%) scale(1.1)}
+.reel-cap{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:1rem;color:#fff;font-weight:600;font-size:.92rem;line-height:1.3}
+.video-modal video{max-width:min(480px,100%);max-height:80vh;border-radius:10px;background:#000}
+
+/* Nav: fit the extra link on mid-size screens */
+.nav a{white-space:nowrap}
+@media (min-width:901px) and (max-width:1200px){.nav{gap:1rem;font-size:.86rem}.header-inner{gap:1.2rem}}
+@media (min-width:901px) and (max-width:1040px){.header .logo-img{height:62px}}
+
+@media (max-width:900px){
+  .pvc-grid{grid-template-columns:1fr;gap:2.5rem}
+  .pvc-collage{grid-template-rows:180px 180px}
+}
+@media (max-width:600px){
+  .pvc-points{grid-template-columns:1fr}
+  .pvc-collage{grid-template-rows:150px 150px}
+  .sheet-row{grid-auto-columns:150px}
+  .reels,.reels-lg{grid-auto-columns:62vw}
+}
+
+/* Gallery captions: keep title + category fully inside the card */
+.gallery figcaption,.gallery figure:hover figcaption{transform:none;opacity:1;padding:3rem 1.2rem 1.1rem;gap:.15rem;background:linear-gradient(transparent,rgba(4,24,20,.88));line-height:1.3;z-index:1}
+.gallery figcaption strong{font-size:1.02rem;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.gallery figure::after{z-index:2}

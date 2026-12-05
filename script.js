@@ -63,7 +63,9 @@ document.querySelectorAll('#gallery img').forEach(img => img.addEventListener('e
 // Lightbox
 const lb = document.getElementById('lightbox');
 items.forEach(it => it.addEventListener('click', () => {
-  lb.querySelector('img').src = it.querySelector('img').src.replace('w=800', 'w=1600');
+  const img = it.querySelector('img');
+  lb.querySelector('img').src = img.dataset.full || img.src;
+  lb.querySelector('img').alt = img.alt;
   lb.querySelector('p').textContent = it.querySelector('strong').textContent;
   lb.classList.add('open');
 }));
@@ -91,15 +93,26 @@ const openModal = () => { modal.classList.add('open'); modal.setAttribute('aria-
 const closeModal = () => { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); };
 document.querySelectorAll('[data-open-modal]').forEach(b => b.addEventListener('click', openModal));
 modal.addEventListener('click', e => { if (e.target === modal || e.target.matches('[data-close-modal]')) closeModal(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); lb.classList.remove('open'); } });
+// Project videos: open in a popup player
+const vm = document.getElementById('videoModal');
+const vmVideo = vm.querySelector('video');
+const openVideo = (src, title) => {
+  vmVideo.src = src;
+  vm.querySelector('p').textContent = title || '';
+  vm.classList.add('open'); vm.setAttribute('aria-hidden', 'false');
+  vmVideo.play().catch(() => {});
+};
+const closeVideo = () => {
+  vmVideo.pause(); vmVideo.removeAttribute('src'); vmVideo.load();
+  vm.classList.remove('open'); vm.setAttribute('aria-hidden', 'true');
+};
+document.querySelectorAll('[data-video-src]').forEach(b => b.addEventListener('click', () => openVideo(b.dataset.videoSrc, b.dataset.videoTitle)));
+vm.addEventListener('click', e => { if (e.target !== vmVideo) closeVideo(); });
+
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); lb.classList.remove('open'); if (vm.classList.contains('open')) closeVideo(); } });
 try {
   if (!sessionStorage.getItem('leadShown')) setTimeout(() => { if (!modal.classList.contains('open')) openModal(); try { sessionStorage.setItem('leadShown', '1'); } catch {} }, 20000);
 } catch {}
-
-// Video button placeholder: swap in your YouTube link
-document.querySelector('[data-video]').addEventListener('click', () => {
-  window.open('https://www.youtube.com/', '_blank', 'noopener');
-});
 
 // Forms: every enquiry is saved to the Google Sheet (see google-sheet-script.txt).
 // Paste the Web App URL from Apps Script between the quotes below.
