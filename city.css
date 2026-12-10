@@ -1,0 +1,9 @@
+/* City landing pages */
+.city-hero{height:min(70vh,620px);min-height:460px}
+.crumbs{padding:.9rem 20px;font-size:.88rem;color:var(--muted)}
+.crumbs a{color:inherit;text-decoration:underline}
+.city-page .ncr-grid{grid-template-columns:repeat(3,1fr)}
+.other-cities{margin-top:2rem;text-align:center;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center}
+.other-cities a{border:1px solid var(--line);background:var(--white);padding:.45rem 1rem;border-radius:999px;font-size:.9rem}
+.other-cities a:hover{border-color:var(--gold)}
+@media (max-width:900px){.city-page .ncr-grid{grid-template-columns:1fr}}

@@ -60,7 +60,7 @@ h3{font-size:1.25rem;margin-bottom:.4rem}
 .slide.active{opacity:1;z-index:1}
 .slide.active .slide-content{animation:rise 1s ease both}
 .slide-content{position:relative;max-width:1200px}
-.slide-content h1{font-size:clamp(2.2rem,5.5vw,4.2rem);max-width:720px;margin-bottom:1rem}
+.slide-content h1,.slide-content .h1{font-size:clamp(2.2rem,5.5vw,4.2rem);max-width:720px;margin-bottom:1rem}
 .slide-content p{max-width:520px;font-size:1.1rem;color:#efe9d9}
 .slide .eyebrow{color:#f1d499}
 .hero-actions{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
@@ -268,3 +268,5 @@ form .btn{width:100%;margin-top:.4rem}
   .cta-inner{text-align:center;justify-content:center}
   .contact-form,.modal-box{padding:1.6rem}
 }
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
