@@ -113,7 +113,7 @@ h3{font-size:1.25rem;margin-bottom:.4rem}
 .stats::before{content:"";position:absolute;inset:0;background:rgba(4,32,26,.78)}
 .stats-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:2rem}
 .stats strong{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.4rem);color:#f1d499;display:block}
-.stats strong::after{content:"+"}
+.stats strong::after{content:none}
 .stats span{color:#d9d2c1}
 
 /* Services */

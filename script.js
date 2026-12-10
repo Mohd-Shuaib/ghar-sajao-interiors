@@ -71,7 +71,8 @@ items.forEach(it => it.addEventListener('click', () => {
 }));
 lb.addEventListener('click', e => { if (e.target !== lb.querySelector('img')) lb.classList.remove('open'); });
 
-// Testimonials carousel
+// Testimonials carousel (only runs if the reviews section is on the page)
+if (document.getElementById('tTrack')) {
 const track = document.getElementById('tTrack');
 const cards = track.children;
 let tIndex = 0;
@@ -86,6 +87,7 @@ document.getElementById('tNext').addEventListener('click', () => moveT(1));
 document.getElementById('tPrev').addEventListener('click', () => moveT(-1));
 setInterval(() => moveT(1), 7000);
 addEventListener('resize', () => { tIndex = 0; track.style.transform = 'none'; });
+}
 
 // Lead modal (opens from buttons, and once automatically after 20s)
 const modal = document.getElementById('leadModal');
@@ -149,7 +151,7 @@ document.querySelectorAll('[data-form]').forEach(form => {
     const ok = () => {
       resetBtn();
       form.reset();
-      showNote('<span class="tick">✓</span><b>Thank you' + (name ? ', ' + name : '') + '!</b> Your request has been received. Our designer will call you within 24 hours.', true);
+      showNote('<span class="tick">✓</span><b>Thank you' + (name ? ', ' + name : '') + '!</b> Your request has been received. Our team will call you within 24 hours.', true);
       setTimeout(() => {
         if (inModal) closeModal();
         setTimeout(() => { note.hidden = true; }, inModal ? 400 : 0);
